@@ -28,6 +28,10 @@ export const ABTEILUNGEN = [
 
 export const EINHEITEN = ["g", "kg", "ml", "l", "Stk"];
 
+// Vorschläge für die Form eines Artikels (freiwillig, z.B. Ruchbrot lang / rund / Model).
+// Im Formular zusätzlich «Eigener Text». Die Form steht nicht auf dem Etikett.
+export const FORMEN = ["lang", "rund", "Model"];
+
 export const abteilungLabel = (key) => ABTEILUNGEN.find((a) => a.key === key)?.label || key;
 
 // Vorschläge für den Lagerhinweis (im Formular zusätzlich «Eigener Text»)
