@@ -8,7 +8,7 @@
 // - Mengen in ml zählen wie Gramm. Mengen in Stk brauchen bei der Zutat das «Gewicht pro Stück»,
 //   sonst stimmt die Reihenfolge nicht genau (Warnung).
 // - Allergene: «Enthält» schlägt «Spuren». Hinweise: vegan / vegetarisch nur, wenn alle Zutaten es sind;
-//   Schweinefett, sobald eine Zutat es enthält.
+//   «Enthält Schwein» (Schlüssel schweinefett) und «Enthält Alkohol», sobald eine Zutat es enthält.
 
 import { db } from "./firebase-config.js";
 import { doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -68,6 +68,7 @@ export function deklaration(rezeptId, rezepte, zutaten) {
   const alle = (key) => liste.length > 0 && liste.every(({ z }) => z.hinweise?.[key] === true);
   const hinweise = {
     schweinefett: liste.some(({ z }) => z.hinweise?.schweinefett === true),
+    alkohol: liste.some(({ z }) => z.hinweise?.alkohol === true),
     vegetarisch: alle("vegetarisch") || alle("vegan"),
     vegan: alle("vegan"),
   };

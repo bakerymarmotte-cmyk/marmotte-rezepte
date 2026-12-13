@@ -41,7 +41,8 @@ export const LAGERHINWEISE = [
 
 // Nützliche Hinweise (je Ja/Nein)
 export const HINWEISE = [
-  { key: "schweinefett", label: "Schweinefett" },
+  { key: "schweinefett", label: "Enthält Schwein" },   // Schlüssel bleibt «schweinefett» (bestehende Daten)
+  { key: "alkohol",      label: "Enthält Alkohol" },
   { key: "vegetarisch",  label: "Vegetarisch" },
   { key: "vegan",        label: "Vegan" },
 ];
